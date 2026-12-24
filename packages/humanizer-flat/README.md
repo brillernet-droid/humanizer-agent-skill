@@ -6,9 +6,9 @@
 
 它适用于写作、学术研究、代码、文件处理、浏览器操作、项目管理和日常工作。它不是科研专用工具，也不是身份伪装或 AI 检测规避工具。
 
-### Obsidian 记忆（可选）
+### 记忆后端（可选）
 
-Humanizer 可以使用本地 Obsidian `AI Memory/` 文件夹作为受控的长期记忆后端。每个任务最多检索 5 条相关笔记，并将注入上下文的记忆控制在约 1,000 Token 以内；只保存用户明确确认的可复用信息，不要求 Obsidian Sync 或云端 API。详见 `adapters/obsidian/INSTALL.md`。
+Humanizer 不要求安装 Obsidian。默认可以使用 `~/.humanizer/memory/` 或项目内 `.humanizer/memory/` 的本地 Markdown 目录；Obsidian 只是可选的编辑和可视化界面。每个任务最多检索 5 条相关笔记，并将注入上下文控制在约 1,000 Token 以内；只保存用户明确确认的可复用信息。详见 `adapters/local-markdown-memory/INSTALL.md` 和 `adapters/obsidian/INSTALL.md`。
 
 ## English introduction
 
@@ -16,6 +16,6 @@ Humanizer 可以使用本地 Obsidian `AI Memory/` 文件夹作为受控的长�
 
 It works across writing, academic work, coding, file operations, browser tasks, project management, and everyday work. It is not an impersonation or AI-detector-evasion tool.
 
-### Obsidian memory (optional)
+### Memory backends (optional)
 
-Humanizer can use a local Obsidian `AI Memory/` folder as a controlled long-term memory backend. It retrieves at most five relevant notes and keeps the injected memory under about 1,000 tokens. It saves only user-confirmed reusable facts and does not require Obsidian Sync or cloud APIs. See `adapters/obsidian/INSTALL.md`.
+Humanizer does not require Obsidian. The default backend is local Markdown under `~/.humanizer/memory/` or a project-local `.humanizer/memory/`; Obsidian is an optional editor and navigation layer. Both backends use the same limited-retrieval and confirmed-save policy. See `adapters/local-markdown-memory/INSTALL.md` and `adapters/obsidian/INSTALL.md`.

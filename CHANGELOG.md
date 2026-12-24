@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — 2026-12-24
+
+- Added local Markdown memory as the default optional backend; Obsidian remains optional.
+- Added `.humanizer/memory/` templates and a shared memory-backend policy.
+- Added no-Obsidian onboarding, confirmation-before-save, and bounded retrieval guidance.
+
+
 ## 0.2.0 — 2026-12-24
 
 - Added the optional Obsidian memory adapter.

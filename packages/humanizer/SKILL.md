@@ -108,7 +108,7 @@ For bilingual manuscripts, process each passage under its own language rules. Fo
 
 ## Optional persistent memory
 
-When an Obsidian memory backend is configured, read only relevant notes from the allowlisted `AI Memory/` folder. Load at most five notes and keep injected memory under about 1,000 tokens; never read the entire vault or raw chat history by default. Save only facts the user explicitly asks to remember or confirms as reusable, and show a short proposed summary before writing. Do not store credentials, sensitive identity inferences, unverified claims, or distinctive copied phrases. When asked to forget a memory, stop using it and mark it revoked before considering permanent deletion. Read [references/obsidian-memory.md](references/obsidian-memory.md) for the full policy.
+When a persistent memory backend is configured, read only relevant notes from its allowlisted folder. The default backend is local Markdown under `~/.humanizer/memory/` or a project-local `.humanizer/memory/`; Obsidian is optional. Load at most five notes and keep injected memory under about 1,000 tokens; never read the entire vault, home directory, or raw chat history by default. Save only facts the user explicitly asks to remember or confirms as reusable, and show a short proposed summary before writing. Do not store credentials, sensitive identity inferences, unverified claims, or distinctive copied phrases. When asked to forget a memory, stop using it and mark it revoked before considering permanent deletion. Read [references/memory-backends.md](references/memory-backends.md) for the shared policy.
 
 ## Stop conditions
 

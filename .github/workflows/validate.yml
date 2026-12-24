@@ -17,6 +17,8 @@ jobs:
           test -f packages/humanizer-flat/SKILL.md
           test -f adapters/deepseek/SYSTEM-PROMPT.md
           test -f adapters/obsidian/INSTALL.md
+          test -f references/memory-backends.md
+          test -f adapters/local-markdown-memory/INSTALL.md
           test -f packages/humanizer/references/obsidian-memory.md
       - name: Validate skill frontmatter
         run: |

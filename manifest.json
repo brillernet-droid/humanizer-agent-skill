@@ -1,6 +1,6 @@
 {
   "name": "humanizer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "standard": "Agent Skills / SKILL.md",
   "targets": [
     "codex",
@@ -13,5 +13,10 @@
   ],
   "canonical": "packages/humanizer/SKILL.md",
   "executable_dependencies": false,
-  "live_platform_tests": false
+  "live_platform_tests": false,
+  "memory_backends": [
+    "none",
+    "local-markdown",
+    "obsidian"
+  ]
 }
