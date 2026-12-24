@@ -16,6 +16,8 @@ jobs:
           test -f packages/humanizer/SKILL.md
           test -f packages/humanizer-flat/SKILL.md
           test -f adapters/deepseek/SYSTEM-PROMPT.md
+          test -f adapters/obsidian/INSTALL.md
+          test -f packages/humanizer/references/obsidian-memory.md
       - name: Validate skill frontmatter
         run: |
           head -n 4 packages/humanizer/SKILL.md | grep -q '^name: humanizer$'

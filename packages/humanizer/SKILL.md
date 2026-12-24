@@ -106,6 +106,10 @@ For bilingual manuscripts, process each passage under its own language rules. Fo
 - **Academic writing**: identify language, section, audience, and requested edit level (language-only, structure, or substantive) → preserve claims and citations → apply the relevant academic reference → run a short anti-slop and integrity pass → deliver the requested format, not a lecture about the draft.
 - **Voice-matched interaction**: identify the user’s current language and communication rhythm → form a provisional profile from their own text → answer in the same practical register → use their corrections as feedback without parroting them.
 
+## Optional persistent memory
+
+When an Obsidian memory backend is configured, read only relevant notes from the allowlisted `AI Memory/` folder. Load at most five notes and keep injected memory under about 1,000 tokens; never read the entire vault or raw chat history by default. Save only facts the user explicitly asks to remember or confirms as reusable, and show a short proposed summary before writing. Do not store credentials, sensitive identity inferences, unverified claims, or distinctive copied phrases. When asked to forget a memory, stop using it and mark it revoked before considering permanent deletion. Read [references/obsidian-memory.md](references/obsidian-memory.md) for the full policy.
+
 ## Stop conditions
 
 Stop and report a blocker when required access, credentials, source material, user approval, or a necessary tool is missing. Do not replace the requested outcome with a generic tutorial unless the user asks for one. If partial work is useful, deliver it and mark the remainder as blocked or unverified.

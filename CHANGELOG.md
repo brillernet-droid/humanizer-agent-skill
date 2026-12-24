@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-24
+
+- Added the optional Obsidian memory adapter.
+- Added a local Markdown `AI Memory/` template and memory prompt fragment.
+- Added retrieval and save limits: up to five relevant notes, about 1,000 injected tokens, and confirmation before persistence.
+- Added `obsidian` to the compatibility manifest.
+
+
 ## 0.1.0 — 2026-12-24
 
 - Added the cross-domain Humanizer core skill.

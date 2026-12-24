@@ -40,6 +40,7 @@ adapters/cursor/          Cursor
 adapters/deepseek/        DeepSeek（提示词适配）
 adapters/doubao/          豆包
 adapters/workbuddy/       WorkBuddy
+adapters/obsidian/        Obsidian memory backend
 ```
 
 平台的自动发现和登录状态各不相同，因此请以对应 adapter 的实际测试结果为准，不要把“已提供适配文件”误写成“所有平台都已完成 live test”。
@@ -74,10 +75,15 @@ It is useful for writing, academic work, software development, file operations, 
 
 ### Cross-platform adapters
 
-The core package uses an instruction-only `SKILL.md` format and has no scripts, credentials, MCP server, or model-specific API dependency. Adapters are included for Codex, Claude Code, Cursor, DeepSeek, Doubao, and WorkBuddy. Where native skills are unsupported, the adapter falls back to a system prompt or custom-instructions format.
+The core package uses an instruction-only `SKILL.md` format and has no scripts, credentials, MCP server, or model-specific API dependency. Adapters are included for Codex, Claude Code, Cursor, DeepSeek, Doubao, WorkBuddy, and the optional Obsidian memory backend. Where native skills are unsupported, the adapter falls back to a system prompt or custom-instructions format.
 
 See the platform-specific installation notes under `adapters/`. Automatic discovery and login state vary by platform, so treat an adapter as an installation recipe until a fresh smoke test confirms that the target client actually loaded the skill.
 
 ## License and positioning
 
 Humanizer is intended to improve interaction quality, execution discipline, and verifiable delivery. It should be presented as an open, inspectable workflow layer—not as a promise that an AI system is human or that its output can evade detection.
+
+
+### Obsidian memory (optional)
+
+Humanizer can use a local Obsidian `AI Memory/` folder as a controlled long-term memory backend. It retrieves at most five relevant notes and keeps the injected memory under about 1,000 tokens. It saves only user-confirmed reusable facts and does not require Obsidian Sync or cloud APIs. See `adapters/obsidian/INSTALL.md`.

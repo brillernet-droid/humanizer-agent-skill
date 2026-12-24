@@ -1,6 +1,6 @@
 {
   "name": "humanizer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "standard": "Agent Skills / SKILL.md",
   "targets": [
     "codex",
@@ -8,7 +8,8 @@
     "cursor",
     "deepseek",
     "doubao",
-    "workbuddy"
+    "workbuddy",
+    "obsidian"
   ],
   "canonical": "packages/humanizer/SKILL.md",
   "executable_dependencies": false,
