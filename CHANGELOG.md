@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-24
+
+- Added optional `~/.humanizer/config.json` discovery for a local memory backend.
+- Added Obsidian and local Markdown configuration examples.
+- Verified read, confirmation-before-save, and retrieval-after-confirmation against a local Obsidian Vault.
+
+
 ## 0.3.0 — 2026-12-24
 
 - Added local Markdown memory as the default optional backend; Obsidian remains optional.

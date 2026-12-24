@@ -1,0 +1,9 @@
+{
+  "memory": {
+    "backend": "local-markdown",
+    "path": "~/.humanizer/memory",
+    "max_items": 5,
+    "max_tokens": 1000,
+    "save_mode": "confirmed_only"
+  }
+}

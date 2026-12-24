@@ -21,6 +21,10 @@ Humanizer 不要求安装 Obsidian。默认可以使用本地 Markdown 目录作
 
 项目目录优先于全局目录。只允许 Agent 访问配置的记忆目录，不要默认开放整个用户主目录。
 
+### 可选配置
+
+可以在 `~/.humanizer/config.json` 指定后端、路径、检索条数和 Token 上限。示例配置见本目录的 `CONFIG.example.json`。该文件只保存在本机，不要提交到 GitHub。
+
 ### 启用步骤
 
 1. 复制 `templates/.humanizer/memory/` 到 `~/.humanizer/memory/`，或复制到项目的 `.humanizer/memory/`。

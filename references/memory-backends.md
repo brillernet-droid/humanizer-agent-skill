@@ -6,6 +6,12 @@ Humanizer works without persistent memory. When memory is enabled, use the small
 2. **Local Markdown (default)** — store confirmed memories under `~/.humanizer/memory/` or a project-local `.humanizer/memory/` folder. This requires no Obsidian, cloud service, database, or network connection.
 3. **Obsidian** — point the adapter at an `AI Memory/` folder inside an existing Obsidian vault. Obsidian is an optional editor and navigation layer, not a core dependency.
 
+## Optional local configuration
+
+If `~/.humanizer/config.json` exists, read only its `memory` object to locate the selected backend and allowlisted folder. A configuration file is local user state and must never be committed to the public repository or uploaded to a third party. If it is absent or invalid, do not guess a path; continue without persistent memory or ask the user to configure one.
+
+Example fields: `backend`, `vault_path` or `path`, `relative_path`, `max_items`, `max_tokens`, and `save_mode`.
+
 ## Shared policy
 
 - Search only the configured allowlist.

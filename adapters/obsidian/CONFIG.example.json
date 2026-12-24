@@ -1,0 +1,10 @@
+{
+  "memory": {
+    "backend": "obsidian",
+    "vault_path": "/path/to/your/Obsidian Vault",
+    "relative_path": "AI Memory",
+    "max_items": 5,
+    "max_tokens": 1000,
+    "save_mode": "confirmed_only"
+  }
+}
