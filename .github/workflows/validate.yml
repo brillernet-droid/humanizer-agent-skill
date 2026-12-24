@@ -1,0 +1,27 @@
+name: Validate Humanizer package
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f manifest.json
+          test -f packages/humanizer/SKILL.md
+          test -f packages/humanizer-flat/SKILL.md
+          test -f adapters/deepseek/SYSTEM-PROMPT.md
+      - name: Validate skill frontmatter
+        run: |
+          head -n 4 packages/humanizer/SKILL.md | grep -q '^name: humanizer$'
+          head -n 4 packages/humanizer-flat/SKILL.md | grep -q '^name: humanizer$'
+      - name: Validate archives
+        run: |
+          unzip -t humanizer-universal.skill.zip
+          unzip -t humanizer-doubao.skill.zip
+          unzip -t humanizer-workbuddy.skill.zip

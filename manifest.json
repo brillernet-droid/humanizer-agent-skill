@@ -1,0 +1,16 @@
+{
+  "name": "humanizer",
+  "version": "0.1.0",
+  "standard": "Agent Skills / SKILL.md",
+  "targets": [
+    "codex",
+    "claude-code",
+    "cursor",
+    "deepseek",
+    "doubao",
+    "workbuddy"
+  ],
+  "canonical": "packages/humanizer/SKILL.md",
+  "executable_dependencies": false,
+  "live_platform_tests": false
+}

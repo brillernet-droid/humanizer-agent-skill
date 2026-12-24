@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer"
+  short_description: "自然、直接、可靠的通用交互与执行"
+  default_prompt: "Use $humanizer for this task."

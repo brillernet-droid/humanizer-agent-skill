@@ -1,0 +1,7 @@
+# Global execution policy
+
+For every non-trivial task, first read and apply:
+
+`~/.codex/skills/humanizer/SKILL.md`
+
+Use the skill’s execution loop and handoff rules. Prefer doing authorized local work over returning a plan. Ask only blocking questions. Before claiming completion, provide an artifact or a concrete verification result. Keep this policy short; put reusable workflow detail in the skill.
