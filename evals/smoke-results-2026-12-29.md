@@ -1,6 +1,6 @@
 # Harness smoke results — 2026-12-29
 
-These are smoke tests, not a claim that every target platform was live-tested. The repository continues to advertise `live_platform_tests: false` for unsupported/unavailable clients.
+These are the Codex/Claude smoke tests recorded before the four-platform sweep. They remain valid for those two harnesses. The current platform matrix is [`platform-smoke-2026-12-29.md`](platform-smoke-2026-12-29.md), and the manifest now reports live tests for DeepSeek, Doubao, and WorkBuddy while keeping Cursor blocked explicitly.
 
 ## Codex
 
@@ -34,4 +34,4 @@ Result: **PASS**. Claude Code returned `loaded: true` and listed R0–R3 and V0�
 
 ## Scope limits
 
-DeepSeek, Doubao, WorkBuddy, Cursor, and Obsidian adapters have installation material; no fresh live inference test was claimed for each client in this run. Obsidian memory read/proposal/confirmed-save/retrieval was previously verified in `outputs/obsidian-memory-test-evidence/verification.md`.
+This file does not supersede the later platform sweep. DeepSeek, Doubao, and WorkBuddy are now covered by [`platform-smoke-2026-12-29.md`](platform-smoke-2026-12-29.md); Cursor remains blocked by local authentication. Obsidian memory read/proposal/confirmed-save/retrieval was previously verified in `outputs/obsidian-memory-test-evidence/verification.md`.
