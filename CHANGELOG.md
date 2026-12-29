@@ -10,6 +10,7 @@
 - Added bounded progress/recovery rules and a dependency-free static quality validator.
 - Added a harness-neutral regression suite covering execution, research, voice, memory, safety, injection, and failure recovery.
 - Rebuilt the distributable packages and kept Codex/Claude Code smoke-test status explicit.
+- Added live platform smoke evidence: DeepSeek API, Doubao prompt adapter, and WorkBuddy native import/task pass; Cursor remains explicitly blocked by unauthenticated local state.
 
 ## 0.3.1 — 2026-12-24
 

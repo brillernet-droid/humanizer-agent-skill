@@ -82,6 +82,10 @@ It is useful for writing, academic work, software development, file operations, 
 - not a detector-evasion tool;
 - not a plugin that grants access to external systems automatically.
 
+### Latest live smoke matrix (2026-12-29)
+
+The v0.4.0 ruleset was tested against the four requested clients. **DeepSeek (API), Doubao (desktop prompt adapter), and WorkBuddy (native ZIP import + task) passed. Cursor was blocked because the local Cursor.app session was unauthenticated; it is not reported as passed.** See the full evidence and exact blockers in [`evals/platform-smoke-2026-12-29.md`](evals/platform-smoke-2026-12-29.md) and the machine-readable status in [`evals/platform-status-2026-12-29.json`](evals/platform-status-2026-12-29.json).
+
 ### Cross-platform adapters
 
 The core package uses an instruction-only `SKILL.md` format and has no scripts, credentials, MCP server, or model-specific API dependency. Adapters are included for Codex, Claude Code, Cursor, DeepSeek, Doubao, WorkBuddy, local Markdown memory, and the optional Obsidian memory backend. Where native skills are unsupported, the adapter falls back to a system prompt or custom-instructions format.

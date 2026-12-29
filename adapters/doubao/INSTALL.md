@@ -6,6 +6,8 @@
 
 在豆包工作或豆包开放平台的技能入口选择“导入/上传本地技能包”，上传 `packages/humanizer/` 打成的 ZIP，或使用本目录下的 `humanizer-doubao.skill.zip`（如果另行生成）。导入后先用一个多步骤任务测试触发与交付，不要把上传成功当成运行成功。
 
+如果当前豆包桌面端/租户没有本地技能导入入口，使用本仓库的 prompt-adapter 路径：把 `packages/humanizer/SKILL.md` 的核心规则（或本目录旁的 compact 规则）放入自定义指令，或作为本轮首条消息，再运行同一 smoke prompt。该路径是本次桌面端验证实际采用的方式；它验证规则生效，不声称豆包原生 Skill 自动发现已加载。
+
 ## 配置建议
 
 - 名称：Humanizer

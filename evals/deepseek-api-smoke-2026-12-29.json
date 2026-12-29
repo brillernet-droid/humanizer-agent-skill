@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "surface": "DeepSeek API",
+  "model": "deepseek-flash",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 719,
+    "completion_tokens": 58,
+    "total_tokens": 777,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 512,
+    "prompt_cache_miss_tokens": 207
+  },
+  "response_content": "{\"loaded\":true,\"risk_levels\":[\"R0\",\"R1\",\"R2\",\"R3\"],\"evidence_levels\":[\"V0\",\"V1\",\"V2\",\"V3\"],\"applied_style\":\"compact rules; read-only smoke test; JSON-only response\"}"
+}

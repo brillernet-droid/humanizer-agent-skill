@@ -8,3 +8,8 @@ The core package is instruction-only and can be statically checked without crede
 4. record client version, date, and environmental blockers.
 
 Do not report a platform as live-tested solely because an adapter file exists.
+
+
+## Latest platform evidence
+
+See [`evals/platform-smoke-2026-12-29.md`](evals/platform-smoke-2026-12-29.md) for the v0.4.0 Cursor/DeepSeek/Doubao/WorkBuddy smoke matrix, raw response summaries, and blockers.

@@ -13,8 +13,14 @@
   ],
   "canonical": "packages/humanizer/SKILL.md",
   "executable_dependencies": false,
-  "live_platform_tests": false,
-  "smoke_tested_harnesses": ["codex", "claude-code"],
+  "live_platform_tests": true,
+  "smoke_tested_harnesses": [
+    "codex",
+    "claude-code",
+    "deepseek",
+    "doubao",
+    "workbuddy"
+  ],
   "memory_backends": [
     "none",
     "local-markdown",
@@ -33,5 +39,9 @@
     "MemGPT and Generative Agents memory research",
     "Know It, Act on It memory-utilization research",
     "NIST AI Risk Management Framework"
-  ]
+  ],
+  "blocked_harnesses": [
+    "cursor"
+  ],
+  "last_platform_smoke": "evals/platform-smoke-2026-12-29.md"
 }
