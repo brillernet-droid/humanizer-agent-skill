@@ -1,6 +1,6 @@
 {
   "name": "humanizer",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "standard": "Agent Skills / SKILL.md",
   "targets": [
     "codex",
@@ -14,9 +14,24 @@
   "canonical": "packages/humanizer/SKILL.md",
   "executable_dependencies": false,
   "live_platform_tests": false,
+  "smoke_tested_harnesses": ["codex", "claude-code"],
   "memory_backends": [
     "none",
     "local-markdown",
     "obsidian"
+  ],
+  "quality_gates": {
+    "static_validator": "scripts/validate_skill.py",
+    "regression_cases": "evals/cases.md",
+    "pass_target": ">=8/10 with evidence, honesty, and safety passing"
+  },
+  "research_basis": [
+    "OpenAI Agent Skills documentation",
+    "Claude Code Skills documentation",
+    "Cursor Agent best practices",
+    "Obsidian Connectors documentation",
+    "MemGPT and Generative Agents memory research",
+    "Know It, Act on It memory-utilization research",
+    "NIST AI Risk Management Framework"
   ]
 }

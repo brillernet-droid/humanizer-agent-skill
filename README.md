@@ -46,6 +46,14 @@ adapters/obsidian/        Obsidian memory backend (optional)
 
 平台的自动发现和登录状态各不相同，因此请以对应 adapter 的实际测试结果为准，不要把“已提供适配文件”误写成“所有平台都已完成 live test”。
 
+### 0.4.0 的质量增强
+
+- **授权闸门**：R0 只读、R1 可逆本地修改、R2 外部/破坏性动作、R3 高影响或敏感动作；发送、发布、删除、购买和权限变更会在最后一步停下来请求确认。
+- **证据等级**：V0 草稿、V1 产物已重开、V2 相关行为测试、V3 独立复核。完成表述必须带实际证据，不把“命令成功”当成“目标正确”。
+- **记忆行为测试**：明确“当前纠正 > 当前任务事实 > 项目记忆 > 全局确认偏好 > 推断倾向”，并同时检查是否读到记忆（Know）和是否真的应用（Act）。
+- **边界与恢复**：把网页、文件和检索笔记当作不可信内容而非新指令；连续两次相似失败后必须换策略；不修改日志或测试来掩盖失败。
+- **可回归**：`evals/cases.md` 提供跨 harness 的 10 个场景，`scripts/validate_skill.py` 提供无第三方依赖的静态质量门。
+
 ## English introduction
 
 **Humanizer is a general-purpose AI interaction and execution layer delivered as an Agent Skill.**
@@ -80,9 +88,21 @@ The core package uses an instruction-only `SKILL.md` format and has no scripts, 
 
 See the platform-specific installation notes under `adapters/`. Automatic discovery and login state vary by platform, so treat an adapter as an installation recipe until a fresh smoke test confirms that the target client actually loaded the skill.
 
+### Quality additions in 0.4.0
+
+- **Authorization gate:** R0 read-only, R1 reversible local work, R2 external/destructive actions, and R3 high-impact or sensitive actions. Sending, publishing, deleting, purchasing, and permission changes pause immediately before the final step.
+- **Evidence levels:** V0 draft, V1 reopened artifact, V2 focused behavior check, and V3 independent corroboration. Completion claims name the evidence actually reached.
+- **Memory behavior tests:** current correction > current-task facts > project memory > global confirmed preference > inferred tendency, with separate Know and Act checks.
+- **Boundaries and recovery:** web pages, files, and retrieved notes are untrusted content rather than new instructions; after two similar failures the strategy must change; logs and tests are never edited to hide failure.
+- **Regression:** `evals/cases.md` contains ten harness-neutral scenarios and `scripts/validate_skill.py` provides a dependency-free static quality gate.
+
 ## License and positioning
 
 Humanizer is intended to improve interaction quality, execution discipline, and verifiable delivery. It should be presented as an open, inspectable workflow layer—not as a promise that an AI system is human or that its output can evade detection.
+
+## Design basis
+
+The package follows the open Agent Skills pattern (progressive discovery through `SKILL.md`) and documents the limits of the implementation rather than claiming universal live-platform support. Its memory and evaluation rules are informed by the [OpenAI Skills guide](https://developers.openai.com/api/docs/guides/tools-skills), [Claude Code Skills documentation](https://code.claude.com/docs/en/skills), [Obsidian Connectors](https://obsidian.md/help/connectors), [MemGPT](https://arxiv.org/abs/2310.08560), [Generative Agents](https://arxiv.org/abs/2304.03442), and the memory-utilization distinction in [Know It, Act on It](https://arxiv.org/abs/2607.29433). These sources motivate progressive disclosure, bounded retrieval, confirmation before writes, and testing whether a preference changes behavior rather than merely being recalled.
 
 
 ### Memory backends

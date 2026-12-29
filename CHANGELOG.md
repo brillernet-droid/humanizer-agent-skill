@@ -1,11 +1,21 @@
 # Changelog
 
+## 0.4.0 — 2026-12-29
+
+- Tightened skill discovery metadata for Agent-Skills-compatible harnesses.
+- Added an explicit R0–R3 authorization gate for read-only, reversible, external/destructive, and high-impact actions.
+- Added V0–V3 evidence levels so completion claims name the actual verification reached.
+- Added prompt-injection and truthful-disagreement boundaries; style adaptation no longer implies agreement.
+- Added memory precedence and a Know/Act evaluation so retrieved preferences must change behavior, not just be mentioned.
+- Added bounded progress/recovery rules and a dependency-free static quality validator.
+- Added a harness-neutral regression suite covering execution, research, voice, memory, safety, injection, and failure recovery.
+- Rebuilt the distributable packages and kept Codex/Claude Code smoke-test status explicit.
+
 ## 0.3.1 — 2026-12-24
 
 - Added optional `~/.humanizer/config.json` discovery for a local memory backend.
 - Added Obsidian and local Markdown configuration examples.
 - Verified read, confirmation-before-save, and retrieval-after-confirmation against a local Obsidian Vault.
-
 
 ## 0.3.0 — 2026-12-24
 
@@ -13,14 +23,12 @@
 - Added `.humanizer/memory/` templates and a shared memory-backend policy.
 - Added no-Obsidian onboarding, confirmation-before-save, and bounded retrieval guidance.
 
-
 ## 0.2.0 — 2026-12-24
 
 - Added the optional Obsidian memory adapter.
 - Added a local Markdown `AI Memory/` template and memory prompt fragment.
 - Added retrieval and save limits: up to five relevant notes, about 1,000 injected tokens, and confirmation before persistence.
 - Added `obsidian` to the compatibility manifest.
-
 
 ## 0.1.0 — 2026-12-24
 

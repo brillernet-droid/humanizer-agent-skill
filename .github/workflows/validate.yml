@@ -15,11 +15,17 @@ jobs:
           test -f manifest.json
           test -f packages/humanizer/SKILL.md
           test -f packages/humanizer-flat/SKILL.md
+          test -f packages/humanizer/references/interaction-contract.md
+          test -f packages/humanizer/references/quality-rubric.md
           test -f adapters/deepseek/SYSTEM-PROMPT.md
           test -f adapters/obsidian/INSTALL.md
           test -f references/memory-backends.md
           test -f adapters/local-markdown-memory/INSTALL.md
           test -f packages/humanizer/references/obsidian-memory.md
+          test -f evals/cases.md
+          test -x scripts/validate_skill.py
+      - name: Run static quality gate
+        run: python3 scripts/validate_skill.py
       - name: Validate skill frontmatter
         run: |
           head -n 4 packages/humanizer/SKILL.md | grep -q '^name: humanizer$'
