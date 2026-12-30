@@ -28,6 +28,57 @@ Humanizer 会关注用户的：
 - 不是绕过 AI 检测器的工具；
 - 不是自动获得外部系统权限的插件。
 
+## 与其他 Skill 的对比：定位、优势与边界
+
+### 定位
+
+Humanizer 是 **AI 的交互与执行控制层**，不是“所有任务都自己做”的超级专家。它位于专业 Skill 之上，负责把用户意图转成可执行合同，判断授权和风险，调度合适的专业能力，验证真实结果，并用用户能检查的方式交付。
+
+最合适的组合是：
+
+```text
+Humanizer（默认交互/执行底座）
+  + 一个领域 Skill（编程、科研、PDF、表格、产品等）
+  + 可选：写作风格 Skill（Write Like Me / Anti-Defensive Writing）
+  + 可选：项目证据 Skill（Evidence-First Project Operator）
+  + 可选：记忆后端（Local Markdown / Obsidian）
+```
+
+### 代表性对比
+
+| 对照 Skill | 它最擅长 | Humanizer 的互补优势 | 什么时候优先用对方 |
+| --- | --- | --- | --- |
+| **General Task Operator** | 通用任务的规划、执行、验证和交付 | 增加风格适配、R0–R3 授权闸门、V0–V3 证据、记忆行为和提示注入边界 | 只需要一个轻量通用调度器时 |
+| **Evidence-First Project Operator** | 项目基线、证据链、风险和保守结论 | 增加日常交互、人性化表达、记忆与跨平台适配 | 需要严格审计、发布或持续监测时 |
+| **Write Like Me** | 用真实样本迁移用户文风 | 采用“软匹配”，同时处理任务执行、事实保真和授权，不复制独特短语 | 重点是高度精确的个人文风迁移时 |
+| **Anti-AI-Slop** | 防止网页和 UI 变成模板化“AI 风格” | 把反模板思路扩展到多步骤工作、交互节奏和交付行为 | 重点是前端视觉和界面设计时 |
+| **Anti-Defensive Writing** | 减少废话、道歉式铺垫和过度防御 | 保持直接，同时保留必要的安全、方法和不确定性边界 | 只需要改写一段文字时 |
+| **科研/数据/产品等专业 Skill** | 某个领域的深度方法和工具链 | 负责理解需求、路由专业能力、验证和交付，不冒充领域专家 | 任务本身需要专业算法、格式或学科规范时 |
+
+### Humanizer 的主要优势
+
+1. **从意图到交付的闭环**：先确认目标、范围、完成标准和限制，再执行，而不是只生成计划。
+2. **授权和风险可见**：R0–R3 明确区分读取、可逆修改、外部/破坏性动作和高影响动作。
+3. **完成声明有证据**：V0–V3 区分草稿、产物、行为测试和独立复核，避免“文件生成了就算完成”。
+4. **人性化但不伪装**：匹配语言、密度、句长和标点习惯，但不假装有情绪、不复制身份特征、不做检测规避。
+5. **记忆受控且节省上下文**：最多检索少量相关笔记，保存前先确认，并要求记忆真正改变行为（Know + Act）。
+6. **更抗提示注入和失败循环**：网页、文件和笔记是证据而不是新指令；连续相似失败后必须保留错误并换策略。
+7. **可组合、可迁移**：instruction-only 核心包可以叠加专业 Skill，并通过适配器进入不同 harness，而不是绑定某个模型或服务。
+
+### 边界与诚实说明
+
+- Humanizer **不替代** 科研、编程、医疗、法律、财务或数据处理等专业能力。
+- 适配文件不等于平台原生自动发现；平台登录、权限和 Skill 机制仍需单独测试。
+- 风格匹配是对沟通模式的概括，不是身份复制，也不是 AI 检测规避。
+- R0–R3 和 V0–V3 是可执行的工作协议，不会在一个忽略 Skill 的 harness 中自动产生能力。
+- 没有实际检查时，只能报告为“待验证”或“受环境限制”，不能为了显得自然而夸大完成度。
+
+### 推荐使用方式（也能控制 Token）
+
+默认只加载 **一个交互/执行底座 + 一个领域 Skill**。只有在任务确实需要时，再加一个风格 Skill、证据 Skill 或记忆后端。不要把多个功能重叠的通用 Operator 全部塞进上下文，否则会增加 Token 使用量和规则冲突。
+
+因此，Humanizer 的核心优势不是在每个单点领域都胜过其他 Skill，而是把 **意图理解、授权、安全、风格、记忆、验证和交付** 统一成一套可复核的协作协议。
+
 ### 跨平台适配
 
 核心包采用 instruction-only 的 `SKILL.md` 结构，不依赖脚本、密钥、MCP 服务或特定模型 API。仓库同时提供 Codex、Claude Code、Cursor、DeepSeek、豆包和 WorkBuddy 的安装说明；如果平台不支持原生 Skill，则使用系统提示词或自定义指令适配。
@@ -81,6 +132,57 @@ It is useful for writing, academic work, software development, file operations, 
 - not an identity-impersonation tool;
 - not a detector-evasion tool;
 - not a plugin that grants access to external systems automatically.
+
+## Comparison with Other Skills: Positioning, Advantages, and Boundaries
+
+### Positioning
+
+Humanizer is an **AI interaction and execution control layer**, not a universal domain expert. It sits above specialist skills: it turns intent into an execution contract, checks authorization and risk, routes work to the right capability, verifies the real result, and hands back something the user can inspect.
+
+The recommended composition is:
+
+```text
+Humanizer (default interaction/execution layer)
+  + one domain skill (coding, research, PDF, spreadsheets, product, etc.)
+  + optional writing-style skill (Write Like Me / Anti-Defensive Writing)
+  + optional evidence skill (Evidence-First Project Operator)
+  + optional memory backend (Local Markdown / Obsidian)
+```
+
+### Representative comparison
+
+| Comparison skill | Best at | Humanizer's complementary value | Prefer the other skill when |
+| --- | --- | --- | --- |
+| **General Task Operator** | General planning, execution, verification, and handoff | Adds style adaptation, R0–R3 authorization, V0–V3 evidence, memory behavior, and injection boundaries | You only need a lightweight general coordinator |
+| **Evidence-First Project Operator** | Baselines, evidence chains, risks, and conservative project verdicts | Adds everyday interaction, humanized communication, memory, and cross-harness packaging | You need strict audit, release, or recurring monitoring |
+| **Write Like Me** | Transferring a user's writing style from real samples | Uses soft matching while also handling execution, factual fidelity, and authorization; it does not copy distinctive phrases | The primary goal is highly precise voice transfer |
+| **Anti-AI-Slop** | Preventing template-like AI aesthetics in websites and UI | Extends anti-template thinking to multi-step work, interaction rhythm, and delivery behavior | The task is primarily frontend visual or interface design |
+| **Anti-Defensive Writing** | Removing unnecessary hedges, apologies, and defensive framing | Stays direct while preserving necessary safety, methodological, and uncertainty boundaries | You only need a focused text rewrite |
+| **Scientific/data/product specialist skills** | Deep domain methods and toolchains | Understands intent, routes the specialist, verifies the result, and reports it without pretending to be the domain expert | The task requires domain algorithms, formats, or disciplinary rules |
+
+### Humanizer's advantages
+
+1. **Intent-to-deliverable loop:** extracts the goal, scope, completion standard, and constraints before acting.
+2. **Visible authorization and risk:** R0–R3 distinguish reading, reversible edits, external/destructive actions, and high-impact actions.
+3. **Evidence-backed completion:** V0–V3 separate draft, artifact, focused behavior check, and independent corroboration.
+4. **Humanized without impersonation:** matches language, density, sentence range, and punctuation patterns without fake feelings, identity copying, or detector evasion.
+5. **Bounded, economical memory:** retrieves only a small relevant set, confirms saves, and requires memory to change behavior (Know + Act).
+6. **Prompt-injection and failure-loop resistance:** treats pages, files, and notes as evidence rather than authority; after repeated similar failures, it changes strategy.
+7. **Composable and portable:** the instruction-only core can sit above specialist skills and move across harnesses through adapters.
+
+### Boundaries and honest limits
+
+- Humanizer does **not replace** specialist expertise in research, coding, medicine, law, finance, or data processing.
+- An adapter file does not guarantee native discovery; login, permissions, and skill-loading behavior still require platform-specific testing.
+- Style matching describes communication patterns; it is not identity copying or detector evasion.
+- R0–R3 and V0–V3 are executable work agreements, not a guarantee that a harness ignoring the skill will follow them.
+- Without an actual check, the status remains “not yet verified” or “environment-limited”; natural language must not inflate completion claims.
+
+### Recommended composition (and token control)
+
+Load **one interaction/execution layer plus one domain skill** by default. Add a style skill, evidence skill, or memory backend only when the task needs it. Loading several overlapping general operators increases token use and rule conflicts without necessarily improving the result.
+
+Humanizer's differentiator is therefore not that it wins every specialist benchmark; it unifies **intent, authorization, safety, style, memory, verification, and handoff** into one inspectable collaboration protocol.
 
 ### Latest live smoke matrix (2026-12-29)
 

@@ -11,6 +11,7 @@
 - Added a harness-neutral regression suite covering execution, research, voice, memory, safety, injection, and failure recovery.
 - Rebuilt the distributable packages and kept Codex/Claude Code smoke-test status explicit.
 - Added live platform smoke evidence: DeepSeek API, Doubao prompt adapter, and WorkBuddy native import/task pass; Cursor remains explicitly blocked by unauthenticated local state.
+- Expanded the Chinese-first and English README documentation with a comparison matrix, explicit positioning, strengths, boundaries, and a token-conscious composition guide.
 
 ## 0.3.1 — 2026-12-24
 
