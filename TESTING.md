@@ -15,3 +15,5 @@ Do not report a platform as live-tested solely because an adapter file exists.
 See [`evals/platform-smoke-2026-12-29.md`](evals/platform-smoke-2026-12-29.md) for the v0.4.0 Cursor/DeepSeek/Doubao/WorkBuddy smoke matrix, raw response summaries, and blockers.
 
 See [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md) for the fresh Codex Desktop thread check of project-level `AGENTS.md`, `.agents/skills/humanizer/`, and the universal interaction baseline.
+
+See [`evals/codex-global-agents-smoke-2026-12-30.md`](evals/codex-global-agents-smoke-2026-12-30.md) for the fresh projectless Codex thread that loaded the global `/Users/lsn/.codex/AGENTS.md` and the global Humanizer Skill without a project copy.

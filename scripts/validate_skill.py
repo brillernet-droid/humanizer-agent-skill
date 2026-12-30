@@ -17,6 +17,7 @@ REQUIRED = [
     CANON / "references" / "quality-rubric.md",
     CANON / "references" / "universal-interaction.md",
     ROOT / "evals" / "cases.md",
+    ROOT / "evals" / "codex-global-agents-smoke-2026-12-30.md",
 ]
 
 

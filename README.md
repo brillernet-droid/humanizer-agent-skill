@@ -108,6 +108,8 @@ adapters/obsidian/        Obsidian memory backend (optional)
 
 本次在 Codex Desktop 的 fresh thread 中已验证该两层加载方式：见 [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md)。
 
+如果希望 Codex 在没有项目级副本的新项目中也继承规则，可以在个人机器上建立全局 `/Users/lsn/.codex/AGENTS.md`，让它指向全局 `~/.agents/skills/humanizer/`。本机已经完成这项设置，并在一个没有项目级 Humanizer 的 fresh thread 中验证成功：见 [`evals/codex-global-agents-smoke-2026-12-30.md`](evals/codex-global-agents-smoke-2026-12-30.md)。
+
 ### 0.4.0 的质量增强
 
 - **授权闸门**：R0 只读、R1 可逆本地修改、R2 外部/破坏性动作、R3 高影响或敏感动作；发送、发布、删除、购买和权限变更会在最后一步停下来请求确认。
@@ -221,6 +223,8 @@ Use a two-layer setup:
 In Codex, project scope is `.agents/skills/humanizer/` and personal scope is `~/.agents/skills/humanizer/`. After installing or updating, start a new chat so Codex can rescan the project; use `$humanizer` in an existing chat that has not rescanned. This lets every task inherit the short baseline while loading the full rules on demand, instead of repeating the entire document in every context. Automatic discovery remains platform- and version-dependent; a file’s presence is not proof of live loading.
 
 This two-layer setup was verified in a fresh Codex Desktop thread; see [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md).
+
+For Codex users who want the rules in new projects without a project copy, create a personal global `/Users/lsn/.codex/AGENTS.md` that points to the global `~/.agents/skills/humanizer/`. This machine has that setup, and a fresh projectless thread loaded it successfully; see [`evals/codex-global-agents-smoke-2026-12-30.md`](evals/codex-global-agents-smoke-2026-12-30.md).
 
 ### Quality additions in 0.4.0
 
