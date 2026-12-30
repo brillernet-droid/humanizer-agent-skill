@@ -1,6 +1,6 @@
 {
   "name": "humanizer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "standard": "Agent Skills / SKILL.md",
   "targets": [
     "codex",
@@ -43,5 +43,6 @@
   "blocked_harnesses": [
     "cursor"
   ],
-  "last_platform_smoke": "evals/platform-smoke-2026-12-29.md"
+  "last_platform_smoke": "evals/platform-smoke-2026-12-29.md",
+  "last_new_chat_smoke": "evals/codex-new-chat-smoke-2026-12-30.md"
 }

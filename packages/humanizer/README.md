@@ -37,6 +37,10 @@ Humanizer + 一个领域 Skill
 
 不要同时加载多个重叠的通用 Operator，以免增加 Token 使用量和规则冲突。
 
+### 让每个新对话继承规则
+
+把 `CHATGPT-CUSTOM-INSTRUCTIONS.md` 或 `references/universal-interaction.md` 的短版放进全局自定义指令；把完整文件夹放入 Skill 目录。Codex 项目还可以把 `AGENTS.md.template` 复制到项目根目录的 `AGENTS.md`。安装或更新后新建对话重新扫描；当前对话可显式调用 `$humanizer`。
+
 ### 记忆后端（可选）
 
 Humanizer 不要求安装 Obsidian。默认可以使用 `~/.humanizer/memory/` 或项目内 `.humanizer/memory/` 的本地 Markdown 目录；Obsidian 只是可选的编辑和可视化界面。每个任务最多检索 5 条相关笔记，并将注入上下文控制在约 1,000 Token 以内；只保存用户明确确认的可复用信息。详见 `adapters/local-markdown-memory/INSTALL.md` 和 `adapters/obsidian/INSTALL.md`。
@@ -85,6 +89,10 @@ Humanizer + one domain skill
 ```
 
 Avoid loading several overlapping general operators: they can increase token use and rule conflicts without improving the result.
+
+### Making the rules available in every new conversation
+
+Put the compact text from `CHATGPT-CUSTOM-INSTRUCTIONS.md` or `references/universal-interaction.md` in the harness’s global custom-instructions field, and keep the full folder in its Skill directory. For Codex, copy `AGENTS.md.template` to the project root as `AGENTS.md`. Start a new chat after installing or updating so the project is rescanned; use `$humanizer` in an existing chat.
 
 ### Memory backends (optional)
 

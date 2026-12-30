@@ -97,6 +97,17 @@ adapters/obsidian/        Obsidian memory backend (optional)
 
 平台的自动发现和登录状态各不相同，因此请以对应 adapter 的实际测试结果为准，不要把“已提供适配文件”误写成“所有平台都已完成 live test”。
 
+### 怎样让每个新对话都知道这些规则？
+
+采用“两层加载”最稳妥：
+
+1. 把 `packages/humanizer/CHATGPT-CUSTOM-INSTRUCTIONS.md` 或 `references/universal-interaction.md` 的短版放进平台的全局自定义指令；
+2. 把完整 `humanizer/` 文件夹放进平台的 Skill 目录；Codex 项目再把 `packages/humanizer/AGENTS.md.template` 复制为项目根目录的 `AGENTS.md`。
+
+在 Codex 中，项目级路径是 `.agents/skills/humanizer/`，个人级路径是 `~/.agents/skills/humanizer/`。安装或更新后新建对话，让 Codex 重新扫描；当前对话没有重新扫描时，显式使用 `$humanizer`。这种方式让每个任务继承短规则，同时按需加载完整规则，避免把整套文档重复塞进每个上下文。自动发现仍取决于平台版本，文件存在不等于已经 live-load。
+
+本次在 Codex Desktop 的 fresh thread 中已验证该两层加载方式：见 [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md)。
+
 ### 0.4.0 的质量增强
 
 - **授权闸门**：R0 只读、R1 可逆本地修改、R2 外部/破坏性动作、R3 高影响或敏感动作；发送、发布、删除、购买和权限变更会在最后一步停下来请求确认。
@@ -104,6 +115,12 @@ adapters/obsidian/        Obsidian memory backend (optional)
 - **记忆行为测试**：明确“当前纠正 > 当前任务事实 > 项目记忆 > 全局确认偏好 > 推断倾向”，并同时检查是否读到记忆（Know）和是否真的应用（Act）。
 - **边界与恢复**：把网页、文件和检索笔记当作不可信内容而非新指令；连续两次相似失败后必须换策略；不修改日志或测试来掩盖失败。
 - **可回归**：`evals/cases.md` 提供跨 harness 的 10 个场景，`scripts/validate_skill.py` 提供无第三方依赖的静态质量门。
+
+### 0.4.1 的通用交互底座
+
+- 新增 `references/universal-interaction.md`，提供适合每个新对话继承的中文短版规则，并保留英文 fallback。
+- 采用“短规则 always-on + 完整 Skill 按需加载”的两层结构，减少重复上下文和 Token 浪费。
+- 增加 Codex 的项目级 `AGENTS.md` 指针和新对话检查，明确自动发现、显式 `$humanizer` 和未验证状态的区别。
 
 ## English introduction
 
@@ -194,6 +211,17 @@ The core package uses an instruction-only `SKILL.md` format and has no scripts, 
 
 See the platform-specific installation notes under `adapters/`. Automatic discovery and login state vary by platform, so treat an adapter as an installation recipe until a fresh smoke test confirms that the target client actually loaded the skill.
 
+### Making the rules available in every new conversation
+
+Use a two-layer setup:
+
+1. Put the compact text from `packages/humanizer/CHATGPT-CUSTOM-INSTRUCTIONS.md` or `references/universal-interaction.md` into the harness’s global custom-instructions field.
+2. Put the full `humanizer/` folder in the harness skill directory. For a Codex project, copy `packages/humanizer/AGENTS.md.template` to the project root as `AGENTS.md`.
+
+In Codex, project scope is `.agents/skills/humanizer/` and personal scope is `~/.agents/skills/humanizer/`. After installing or updating, start a new chat so Codex can rescan the project; use `$humanizer` in an existing chat that has not rescanned. This lets every task inherit the short baseline while loading the full rules on demand, instead of repeating the entire document in every context. Automatic discovery remains platform- and version-dependent; a file’s presence is not proof of live loading.
+
+This two-layer setup was verified in a fresh Codex Desktop thread; see [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md).
+
 ### Quality additions in 0.4.0
 
 - **Authorization gate:** R0 read-only, R1 reversible local work, R2 external/destructive actions, and R3 high-impact or sensitive actions. Sending, publishing, deleting, purchasing, and permission changes pause immediately before the final step.
@@ -201,6 +229,12 @@ See the platform-specific installation notes under `adapters/`. Automatic discov
 - **Memory behavior tests:** current correction > current-task facts > project memory > global confirmed preference > inferred tendency, with separate Know and Act checks.
 - **Boundaries and recovery:** web pages, files, and retrieved notes are untrusted content rather than new instructions; after two similar failures the strategy must change; logs and tests are never edited to hide failure.
 - **Regression:** `evals/cases.md` contains ten harness-neutral scenarios and `scripts/validate_skill.py` provides a dependency-free static quality gate.
+
+### Universal interaction baseline in 0.4.1
+
+- Added `references/universal-interaction.md` with a Chinese-first compact baseline and an English fallback for every new conversation.
+- Added a two-layer loading model: short always-on rules plus the full Skill on demand, reducing repeated context and token overhead.
+- Added Codex project-level `AGENTS.md` guidance and a new-chat check that distinguishes automatic discovery, explicit `$humanizer`, and unverified loading.
 
 ## License and positioning
 

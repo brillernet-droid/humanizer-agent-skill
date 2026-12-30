@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-12-30
+
+- Added a Chinese-first universal interaction baseline for global custom instructions and `AGENTS.md` project rules.
+- Documented the two-layer loading model: compact always-on rules plus the full Humanizer skill on demand.
+- Added Codex new-chat guidance and a clear distinction between project-scope discovery, explicit `$humanizer` invocation, and unverified automatic loading.
+- Synchronized canonical and flat packages with the new reference and rebuilt distributable archives.
+
 ## 0.4.0 — 2026-12-29
 
 - Tightened skill discovery metadata for Agent-Skills-compatible harnesses.

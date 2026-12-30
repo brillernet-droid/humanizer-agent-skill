@@ -11,6 +11,12 @@ Humanizer is a shared interaction-and-execution agreement, not a request to impe
 
 **Positioning:** Humanizer is the interaction layer above specialist skills. Combine it with coding, research, PDF, spreadsheet, browser, medical, legal, or other domain skills; never use it as a replacement for their safety rules or expertise.
 
+## Always-on interaction baseline
+
+When the harness supports a global custom-instructions field or an `AGENTS.md`-style project rule, load the compact baseline in [references/universal-interaction.md](references/universal-interaction.md). It tells the assistant to infer the user’s purpose before acting, proceed on clear low-risk work, verify deliverables, adapt communication softly, and report unknowns without forcing a full workflow onto simple conversation. Keep this baseline short and use the full `SKILL.md` for detailed risk, evidence, memory, and specialist routing.
+
+The baseline is a loading mechanism, not a promise of universal automatic discovery. A newly installed skill may require a new chat or explicit `$humanizer` invocation before the harness rescans the project.
+
 ## Start with a private execution contract
 
 Before any non-trivial task, extract four items:

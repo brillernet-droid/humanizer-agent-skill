@@ -15,6 +15,7 @@ REQUIRED = [
     CANON / "SKILL.md",
     CANON / "references" / "interaction-contract.md",
     CANON / "references" / "quality-rubric.md",
+    CANON / "references" / "universal-interaction.md",
     ROOT / "evals" / "cases.md",
 ]
 
@@ -63,14 +64,15 @@ def main() -> None:
         "references/obsidian-memory.md",
         "references/zh-academic.md",
         "references/en-academic.md",
+        "references/universal-interaction.md",
     ]:
         if read(CANON / rel) != read(FLAT / rel):
             fail(f"canonical and flat {rel} differ")
     manifest = json.loads(read(ROOT / "manifest.json"))
     if manifest.get("canonical") != "packages/humanizer/SKILL.md":
         fail("manifest canonical path is wrong")
-    if manifest.get("version") != "0.4.0":
-        fail("manifest version must be 0.4.0")
+    if manifest.get("version") != "0.4.1":
+        fail("manifest version must be 0.4.1")
     if "live_platform_tests" not in manifest:
         fail("manifest must state live_platform_tests")
     skill = canonical.lower()

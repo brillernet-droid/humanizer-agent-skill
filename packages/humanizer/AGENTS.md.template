@@ -1,7 +1,10 @@
-# Global execution policy
+# Humanizer project execution policy
 
-For every non-trivial task, first read and apply:
+For every non-trivial task in this project, first read and apply the closest available Humanizer skill:
 
-`~/.codex/skills/humanizer/SKILL.md`
+1. `.agents/skills/humanizer/SKILL.md` (project scope);
+2. `~/.agents/skills/humanizer/SKILL.md` (personal scope fallback).
+
+Also apply the compact always-on rules in `references/universal-interaction.md` when they are available.
 
 Use the skill’s execution loop and handoff rules. Prefer doing authorized local work over returning a plan. Ask only blocking questions. Before claiming completion, provide an artifact or a concrete verification result. Keep this policy short; put reusable workflow detail in the skill.
