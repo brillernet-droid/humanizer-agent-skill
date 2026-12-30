@@ -17,3 +17,5 @@ See [`evals/platform-smoke-2026-12-29.md`](evals/platform-smoke-2026-12-29.md) f
 See [`evals/codex-new-chat-smoke-2026-12-30.md`](evals/codex-new-chat-smoke-2026-12-30.md) for the fresh Codex Desktop thread check of project-level `AGENTS.md`, `.agents/skills/humanizer/`, and the universal interaction baseline.
 
 See [`evals/codex-global-agents-smoke-2026-12-30.md`](evals/codex-global-agents-smoke-2026-12-30.md) for the fresh projectless Codex thread that loaded the global `/Users/lsn/.codex/AGENTS.md` and the global Humanizer Skill without a project copy.
+
+See [`evals/codex-global-real-task-2026-12-30.md`](evals/codex-global-real-task-2026-12-30.md) for the new-project, new-chat task that produced and verified `output/action-plan.md` without an explicit `$humanizer` call.

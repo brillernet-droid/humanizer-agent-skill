@@ -6,6 +6,7 @@
 - Documented the two-layer loading model: compact always-on rules plus the full Humanizer skill on demand.
 - Added Codex new-chat guidance and a clear distinction between project-scope discovery, explicit `$humanizer` invocation, and unverified automatic loading.
 - Verified a fresh projectless Codex thread loading the global `/Users/lsn/.codex/AGENTS.md` plus the global Humanizer Skill.
+- Verified a real task in a new project and new chat without an explicit `$humanizer` call: the global rules produced and verified a Chinese action-plan artifact.
 - Synchronized canonical and flat packages with the new reference and rebuilt distributable archives.
 
 ## 0.4.0 — 2026-12-29

@@ -45,5 +45,6 @@
   ],
   "last_platform_smoke": "evals/platform-smoke-2026-12-29.md",
   "last_new_chat_smoke": "evals/codex-new-chat-smoke-2026-12-30.md",
-  "last_global_rule_smoke": "evals/codex-global-agents-smoke-2026-12-30.md"
+  "last_global_rule_smoke": "evals/codex-global-agents-smoke-2026-12-30.md",
+  "last_global_real_task": "evals/codex-global-real-task-2026-12-30.md"
 }
